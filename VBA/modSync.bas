@@ -5,7 +5,7 @@ Sub SyncModulesFromFolder_FullSync()
 
     sharedRoot = getCurrentFolderPath()
     
-    TARGET_FOLDER_PATH = sharedRoot & "\93 md\integrationofmembers\VBA"
+    TARGET_FOLDER_PATH = sharedRoot & "\93 md\MemberShipDataBase\VBA"
    
     Const THIS_MODULE_NAME As String = "modSync"
     

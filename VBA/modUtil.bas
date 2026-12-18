@@ -186,15 +186,15 @@ Public Function createButton(ByVal targetSheet As Worksheet, ByVal previousProce
     Select Case previousProcedureName
         Case "Register"
             buttonText = "“o˜^‚·‚é"
-            actionName = "RegisterMembership"
+            actionName = "OnClick_activate"
             fillColor = RGB(74, 111, 214)    ' –¾‚é‚ß‚Ìƒuƒ‹[
         Case "Edit"
             buttonText = "XV‚·‚é"
-            actionName = "EditMembership"
+            actionName = "OnClick_update"
             fillColor = RGB(54, 133, 166)     ' Â—Î
         Case "Delete"
             buttonText = "‘Ş‰ï‚Ì“o˜^‚ğ‚·‚é"
-            actionName = "DeActivateMembership"
+            actionName = "OnClick_deactivate"
             fillColor = RGB(180, 70, 82)     ' [‚ß‚ÌÔ
         Case Else
             Err.Raise vbObjectError + 1000, "createButton", _

@@ -171,13 +171,28 @@ Public Sub OnClick_View()
 End Sub
 
 Public Sub OnClick_activate()
-    ' To Do : 
+    Dim hasError As Boolean
+        hasError = CheckSheetValues()
+
+        If hasError Then
+            Exit Sub
+        End If
 End Sub
 
 Public Sub OnClick_update()
-    ' To Do : 
+    Dim hasError As Boolean
+        hasError = CheckSheetValues()
+
+        If hasError Then
+            Exit Sub
+        End If
 End Sub
 
 Public Sub OnClick_deactivate()
-    ' To Do : 
+    Dim hasError As Boolean
+        hasError = CheckSheetValues()
+
+        If hasError Then
+            Exit Sub
+        End If
 End Sub

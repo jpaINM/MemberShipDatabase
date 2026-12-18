@@ -53,6 +53,7 @@ Public Function GetArraytoDelete() As Variant
     Dim GetFieldNames As Variant
     GetFieldNames = Array( _
         "–‹ÆŠ–¼", _
+        "‘Ş‰ï”NŒ“ú", _
         "‰ïˆõ”Ô†", _
         "“ú¶˜A‰ïˆõ”Ô†" _
     )

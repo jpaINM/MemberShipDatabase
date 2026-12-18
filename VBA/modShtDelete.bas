@@ -85,7 +85,7 @@ Sub makeNewSheettoDelete()
         Set rngToLayout = wsTarget.Range("B:B")
         rngToLayout.ColumnWidth = rngToLayout.ColumnWidth + 10
         
-        set rngtolayout = wsTarget.Range("B2")
+        set rngtolayout = wsTarget.Range("C2")
         rngtolayout.Cells(1, 1).Value = "é©ícëÃ"
         With rngtolayout
             .Interior.Color = RGB(229, 233, 255) ' #E5E9FF ÇÃîwåiêF
@@ -96,7 +96,7 @@ Sub makeNewSheettoDelete()
             End With
         End With
 
-        set rngtolayout = wsTarget.Range("C2")
+        set rngtolayout = wsTarget.Range("D2")
         rngtolayout.Cells(1, 1).Value = "ì˙ç∂òA"
         With rngtolayout
             .Interior.Color = RGB(253, 216, 104) ' #FDD868 ÇÃîwåiêF
