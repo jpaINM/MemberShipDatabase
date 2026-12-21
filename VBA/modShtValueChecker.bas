@@ -28,7 +28,7 @@ Public Function CheckSheetValues() As Boolean
     lastCol = wsTarget.Cells(HEADER_ROW, wsTarget.Columns.Count).End(xlToLeft).Column
     If lastCol = 1 And IsEmpty(wsTarget.Cells(HEADER_ROW, 1).Value) Then
         MsgBox "3行目にヘッダーが見つかりません。", vbExclamation
-        Exit Sub
+        Exit function
     End If
 
     ' データ最終行を取得
@@ -43,7 +43,7 @@ Public Function CheckSheetValues() As Boolean
 
         header = NormalizeHeader(CStr(wsTarget.Cells(HEADER_ROW, col).Value2))
         For rowIdx = DATA_FIRST_ROW To lastRow
-            value = wsTarget.Cells(rowIdx, col).Value2
+            value = wsTarget.Cells(rowIdx, col).Value
             If IsBlankValue(value) Then
                 If header <> "備考" Then
                     errMsg = "未記入です。"
@@ -139,7 +139,7 @@ Private Function ValidateCell(ByVal header As String, ByVal value As Variant) As
             If Not IsAsciiDigits(text) Then
                 errMsg = "半角数字で入力してください。"
             End If
-        Case "入会年月日", "退会会年月日","日左連会員証発行日"
+        Case "入会年月日", "退会年月日","日左連会員証発行日"
             If Not IsValidDate(value) Then
                 errMsg = "1900/01/01のように、日付で入力してください。"
             End If
@@ -211,15 +211,18 @@ Private Function ContainsNameDigits(ByVal text As String) As Boolean
 End Function
 
 Private Function IsValidDate(ByVal value As Variant) As Boolean
-    Dim serial As Double
     Dim parsedDate As Date
 
-    If IsNumeric(value) Then
-        serial = CDbl(value)
-        IsValidDate = (serial >= 1) And (serial <= 2958465)  ' 1900/1/1 ? 9999/12/31
-    ElseIf IsDate(value) Then
-        parsedDate = CDate(value)
-        IsValidDate = (parsedDate >= DateSerial(1900, 1, 1)) And _
-                      (parsedDate <= DateSerial(9999, 12, 31))
-    End If
+    Select Case VarType(value)
+        Case vbDate
+            parsedDate = CDate(value)
+            IsValidDate = (parsedDate >= DateSerial(1900, 1, 1)) And _
+                          (parsedDate <= DateSerial(9999, 12, 31))
+        Case vbString
+            If IsDate(value) Then
+                parsedDate = CDate(value)
+                IsValidDate = (parsedDate >= DateSerial(1900, 1, 1)) And _
+                              (parsedDate <= DateSerial(9999, 12, 31))
+            End If
+    End Select
 End Function

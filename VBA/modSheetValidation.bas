@@ -112,9 +112,7 @@ End Function
                   "--(ROW($1:$100)<=LEN(" & firstCellAddress & ")))=0," & _
                   "SUMPRODUCT(--(ROW($1:$100)<=LEN(" & firstCellAddress & "))," & _
                   "--ISERROR(SEARCH(MID(" & firstCellAddress & ",ROW($1:$100),1)," & _
-                  Chr(34) & "0123456789" & Chr(34) & ")))=0," & _
-                  "IFERROR(" & firstCellAddress & ">=1,FALSE)," & _
-                  "IFERROR(" & firstCellAddress & "=INT(" & firstCellAddress & "),FALSE))"
+                  Chr(34) & "0123456789" & Chr(34) & ")))=0)"
 
         With rng
             .NumberFormat = "@"
@@ -125,7 +123,7 @@ End Function
                     Formula1:=formula
                 .ShowError = True
                 .ErrorTitle = "“ü—ÍƒGƒ‰["
-                .ErrorMessage = "”¼Šp”š‚Å©‘R”‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢"
+                .ErrorMessage = "”¼Šp”š‚Å“ü—Í‚µ‚Ä‚­‚¾‚³‚¢"
             End With
         End With
     End Sub
